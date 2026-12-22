@@ -1,0 +1,95 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-verve-burgundy: #481C37;
+  --color-verve-plum: #321526;
+  --color-verve-rose: #A83D68;
+  --color-verve-blush: #D77F91;
+  --color-verve-ivory: #FAF3EC;
+  --color-verve-dark: #171619;
+  --color-verve-dark-surface: #201D22;
+  --color-verve-dark-elevated: #28242B;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    outline-color: #A83D68;
+  }
+}
+
+/* Custom scrollbar hiding for horizontal story trays and vertical reels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle VERVE story gradient ring */
+.verve-story-ring {
+  background: linear-gradient(135deg, #481C37 0%, #A83D68 52%, #D77F91 100%);
+}
+
+.verve-story-ring-close {
+  background: linear-gradient(135deg, #1E7A5A 0%, #3CA37E 100%);
+}
+
+/* Smooth fade-in for modals and panels */
+@keyframes verveFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-verve-in {
+  animation: verveFadeIn 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes verveHeartPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+.animate-heart-pop {
+  animation: verveHeartPop 650ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-verve-in,
+  .animate-heart-pop {
+    animation: none;
+  }
+}
